@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volutrack · Cuenta confirmada</title>
+  <meta name="description" content="Tu cuenta de Volutrack está confirmada.">
+  <link rel="icon" href="icono.png">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <header><img src="icono.png" alt=""><strong>VOLUTRACK</strong></header>
+  <nav><a href="index.html">Inicio</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a><a href="borrar-cuenta.html">Borrar mi cuenta</a></nav>
+
+  <h1 id="t">✅ Cuenta confirmada</h1>
+  <p id="p">Ya puedes volver a la app <strong>Volutrack</strong> e iniciar sesión con tu correo y tu contraseña.</p>
+  <p class="muted" id="e">Your account is confirmed. Go back to the Volutrack app and sign in.</p>
+  <script>
+    // Supabase añade «error» a la dirección si el enlace ha caducado o ya se usó.
+    if (/[#&?]error/.test(location.href)) {
+      document.getElementById('t').textContent = 'El enlace ya no vale';
+      document.getElementById('p').textContent = 'Puede haber caducado o haberse usado ya. Prueba a iniciar sesión en la app; si no puedes, escríbenos a volutrack98@gmail.com.';
+      document.getElementById('e').textContent = 'This link has expired or was already used. Try signing in; if you cannot, email us.';
+    }
+    // Los datos de sesión que vienen en la dirección no hacen falta aquí: se quitan.
+    history.replaceState(null, '', location.pathname);
+  </script>
+
+  <footer>Volutrack · <a href="privacidad.html">Privacidad / Privacy</a> · <a href="terminos.html">Términos / Terms</a> · <a href="borrar-cuenta.html">Borrar mi cuenta / Delete account</a></footer>
+</main>
+</body>
+</html>
