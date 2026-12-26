@@ -34,7 +34,7 @@
     <tr><th>Dato</th><th>Dónde se guarda</th><th>¿Sale del móvil?</th></tr>
     <tr><td>Entrenos (series, pesos, repeticiones, notas), rutinas, WODs, otros deportes, suplementos, puntos y recompensas</td><td>En tu móvil</td><td>Solo si activas la copia en tu cuenta</td></tr>
     <tr><td>Recorridos GPS de tus actividades</td><td>En tu móvil</td><td>Solo si activas la copia en tu cuenta (ver también «Rutas cerca de ti»)</td></tr>
-    <tr><td>Pulso, entrenamientos, distancia, pasos y calorías del reloj (Health Connect)</td><td>En tu móvil</td><td>No</td></tr>
+    <tr><td>Pulso, entrenamientos, distancia, pasos y calorías del reloj (Health Connect en Android, Apple Salud en iPhone)</td><td>En tu móvil</td><td>No</td></tr>
     <tr><td>Edad, peso corporal, sexo y objetivo</td><td>En tu móvil</td><td>Solo si activas la copia en tu cuenta</td></tr>
     <tr><td>Correo electrónico y contraseña</td><td>Servidor (Supabase)</td><td>Sí, solo si creas cuenta</td></tr>
     <tr><td>Nombre de usuario, nombre visible e icono</td><td>Servidor</td><td>Sí, solo si creas cuenta</td></tr>
@@ -75,7 +75,7 @@
     rutas señalizadas cercanas.
   </p>
 
-  <h2>5. Health Connect (reloj)</h2>
+  <h2>5. Health Connect y Apple Salud (reloj)</h2>
   <p>
     Si lo conectas, Volutrack <strong>solo lee</strong> de Health Connect: pulso, entrenamientos, recorridos
     de los entrenamientos, distancia, pasos y calorías activas y totales. Se usan únicamente para enseñártelos en la app
@@ -86,6 +86,13 @@
     El uso que hace Volutrack de la información recibida de Health Connect cumple la
     <a href="https://support.google.com/googleplay/android-developer/answer/12991134">política de permisos de Health Connect</a>,
     incluidos los requisitos de uso limitado.
+  </p>
+  <p>
+    En iPhone se hace igual con <strong>Apple Salud (HealthKit)</strong>: si lo conectas, Volutrack <strong>solo lee</strong>
+    entrenamientos y sus recorridos, pulso, distancia, pasos y calorías activas, para enseñártelos en la app. Nunca escribe en
+    Salud. Estos datos <strong>se quedan en tu iPhone</strong>: no se suben a internet (tampoco a la copia de tu cuenta ni al archivo de copia que compartes),
+    no se comparten con nadie y no se usan para publicidad ni para estudios. Puedes quitar el permiso cuando quieras en
+    Salud → tu foto → Apps → Volutrack.
   </p>
 
   <h2>6. Cámara, fotos y sensores</h2>
@@ -149,7 +156,7 @@
   <p>Volutrack is developed by Héctor Puerto, based in Spain. Contact: <a href="mailto:volutrack98@gmail.com">volutrack98@gmail.com</a>.</p>
   <h2>2. Data and where it is stored</h2>
   <ul>
-    <li><strong>On your phone (and in your account backup if you turn it on, except Health Connect data):</strong> workouts, routines, WODs, other sports, supplements, points, GPS routes, Health Connect data (heart rate, workouts, distance, steps, calories), age, body weight, sex and goal.</li>
+    <li><strong>On your phone (and in your account backup if you turn it on, except Health Connect / Apple Health data):</strong> workouts, routines, WODs, other sports, supplements, points, GPS routes, Health Connect / Apple Health data (heart rate, workouts, distance, steps, calories), age, body weight, sex and goal.</li>
     <li><strong>On the server, only if you create an account:</strong> email and password, username, display name and icon, weekly and all-time totals, friendships, club, blocks and reports, and the snapshot photos you upload with their caption and reactions.</li>
     <li><strong>Account backup (optional):</strong> we ask first. Private to your account, used only to restore your workouts on another phone, and removable in Settings → Backup. It is not end-to-end encrypted.</li>
     <li>We do not collect advertising IDs, analytics data or your contacts.</li>
@@ -158,8 +165,9 @@
   <p>Running the app and its optional social features (Art. 6.1.b GDPR) and, for watch health data, location and the account backup, your explicit consent when you grant the permission, which you can withdraw at any time (Art. 9.2.a GDPR). Reports are used to keep the community safe.</p>
   <h2>4. Location</h2>
   <p>Location is used <strong>only while you record an activity</strong>, to measure distance, pace and route, and keeps working <strong>in the background</strong> during the recording (with a persistent notification) so the route is not lost when the screen is locked. Routes stay on your phone (and in your account backup if you turn it on). «Routes near you» sends Waymarked Trails (OpenStreetMap data) only your approximate area, rounded to about 1 km.</p>
-  <h2>5. Health Connect</h2>
+  <h2>5. Health Connect and Apple Health</h2>
   <p>If you connect it, Volutrack <strong>only reads</strong> heart rate, exercise sessions and their routes, distance, steps and active and total calories, solely to show them to you in the app. This data is <strong>never written, uploaded, shared or used for advertising</strong>. Volutrack’s use of information received from Health Connect adheres to the <a href="https://support.google.com/googleplay/android-developer/answer/12991134">Health Connect Permissions policy</a>, including the Limited Use requirements.</p>
+  <p>On iPhone the same is done with <strong>Apple Health (HealthKit)</strong>: if you connect it, Volutrack <strong>only reads</strong> workouts and their routes, heart rate, distance, steps and active calories, to show them to you in the app. It never writes to Health. This data <strong>stays on your iPhone</strong>: it is not uploaded (not to your account backup nor to the backup file you share), not shared with anyone and never used for advertising or research. You can remove the permission any time in Health → your photo → Apps → Volutrack.</p>
   <h2>6. Camera, photos and sensors</h2>
   <p>Camera and gallery are used only when you choose to (share-image background, reading the WOD whiteboard on the device with Google ML Kit, which sends Google anonymous technical usage data such as phone model, version, timings and errors, never the photo or the text, or uploading a snapshot). The motion sensor counts steps during walks and runs. Notifications are reminders and summaries you can turn off.</p>
   <h2>7. Processors</h2>
