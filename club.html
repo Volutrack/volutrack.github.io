@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volutrack · Invitación a un club</title>
+  <meta name="description" content="Te han invitado a un club de Volutrack.">
+  <meta property="og:title" content="Te invitan a un club de Volutrack">
+  <meta property="og:description" content="Entrena con tu grupo, llenad el cofre de la semana y subid en la clasificación.">
+  <meta property="og:image" content="https://volutrack.github.io/icono.png">
+  <link rel="icon" href="icono.png">
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    .btn { display: block; text-align: center; padding: 14px; margin: 12px 0; border-radius: 6px; font-weight: 700; text-decoration: none; }
+    .main { background: #d62828; color: #fff; }
+    .sec { border: 1px solid #888; color: inherit; }
+  </style>
+</head>
+<body>
+<main>
+  <header><img src="icono.png" alt=""><strong>VOLUTRACK</strong></header>
+
+  <h1 id="t">🛡️ Te han invitado a un club</h1>
+  <p id="p">Abre la invitación en la app <strong>Volutrack</strong> y únete con un toque.</p>
+  <a class="btn main" id="open" href="#">Abrir en Volutrack</a>
+  <a class="btn sec" id="play" href="https://play.google.com/store/apps/details?id=com.volutrack.app">¿No tienes la app? Descárgala en Google Play</a>
+  <p class="muted" id="ios">En iPhone llegará muy pronto.</p>
+  <p class="muted" id="e">You've been invited to a Volutrack club. Tap «Abrir en Volutrack» to open it in the app.</p>
+
+  <script>
+    var q = new URLSearchParams(location.search);
+    var id = (q.get('id') || '').replace(/\D/g, '');
+    var name = (q.get('n') || '').slice(0, 30);
+    if (name) document.getElementById('t').textContent = '🛡️ Te han invitado al club «' + name + '»';
+    var play = 'https://play.google.com/store/apps/details?id=com.volutrack.app';
+    var path = 'social?tab=club&invite=' + id;
+    var android = /android/i.test(navigator.userAgent);
+    // En Android, «intent://» abre la app si está instalada y, si no, lleva a Google Play.
+    var link = android
+      ? 'intent://' + path + '#Intent;scheme=volutrack;package=com.volutrack.app;S.browser_fallback_url=' + encodeURIComponent(play) + ';end'
+      : 'volutrack://' + path;
+    var open = document.getElementById('open');
+    if (id) {
+      open.href = link;
+      if (android) location.href = link; // intento automático; si el navegador lo bloquea, queda el botón
+    } else {
+      open.style.display = 'none';
+      document.getElementById('p').textContent = 'Este enlace no está completo. Pide a tu amigo que te lo vuelva a mandar.';
+    }
+  </script>
+
+  <footer>Volutrack · <a href="privacidad.html">Privacidad / Privacy</a> · <a href="terminos.html">Términos / Terms</a></footer>
+</main>
+</body>
+</html>
